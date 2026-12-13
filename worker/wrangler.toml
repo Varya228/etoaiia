@@ -1,0 +1,9 @@
+name = "ai-site-backend"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+# После первого деплоя создайте KV namespace и впишите сюда его id:
+# wrangler kv namespace create APP_KV
+[[kv_namespaces]]
+binding = "APP_KV"
+id = "ВСТАВЬТЕ_СЮДА_ID_НАМЕСПЕЙСА"
