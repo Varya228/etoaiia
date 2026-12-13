@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Site</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen">
+    <div class="auth-box">
+      <div class="brand"><img src="logo.svg" alt="logo"><span>AI Site</span></div>
+      <div id="auth-msg" class="auth-msg"></div>
+
+      <div id="login-form">
+        <input id="login-username" placeholder="Логин" autocomplete="username">
+        <input id="login-password" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button onclick="doLogin()">Войти</button>
+        <div class="auth-switch">Нет аккаунта? <a onclick="showRegister()">Зарегистрироваться</a></div>
+      </div>
+
+      <div id="register-form" class="hidden">
+        <input id="reg-username" placeholder="Логин (3-24, латиница/цифры)" autocomplete="username">
+        <input id="reg-password" type="password" placeholder="Пароль (мин. 6 символов)" autocomplete="new-password">
+        <button onclick="doRegister()">Зарегистрироваться</button>
+        <div class="auth-switch">Уже есть аккаунт? <a onclick="showLogin()">Войти</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SCREEN -->
+  <div id="main-screen" class="hidden">
+    <div class="sidebar">
+      <div class="sidebar-header"><img src="logo.svg" alt="logo"><span>AI Site</span></div>
+      <button class="new-chat-btn" onclick="createNewChat()">+ Новый чат</button>
+      <select id="mode-select" class="mode-select" onchange="changeMode()">
+        <option value="coder">💻 Кодер</option>
+        <option value="writer">✍️ Писатель</option>
+        <option value="analyst">📊 Аналитик</option>
+        <option value="translator">🌍 Переводчик</option>
+        <option value="friend">💬 Друг</option>
+      </select>
+      <div class="chat-list" id="chat-list"></div>
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <span id="whoami"></span>
+          <span id="admin-badge" class="badge hidden">ADMIN</span>
+        </div>
+        <button id="admin-btn" class="hidden" onclick="openAdmin()">⚙️ Админ-панель</button>
+        <button onclick="logout()">Выйти</button>
+      </div>
+    </div>
+
+    <div class="chat-area">
+      <div class="chat-topbar">
+        <h2 id="chat-title">Выберите или создайте чат</h2>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty-state" id="empty-state">
+          <img src="logo.svg" alt="">
+          <div>Создайте новый чат, чтобы начать разговор</div>
+        </div>
+        <div class="pending-screen hidden" id="pending-screen"></div>
+      </div>
+
+      <div class="input-bar hidden" id="input-bar">
+        <button class="icon-btn" title="Прикрепить изображение" onclick="document.getElementById('file-input').click()">📎</button>
+        <input type="file" id="file-input" accept="image/*" class="hidden" onchange="onFileChosen(event)">
+        <button class="icon-btn" title="Сгенерировать изображение по описанию" onclick="generateImage()">🖼️</button>
+        <textarea id="text-input" rows="1" placeholder="Напишите сообщение..." onkeydown="onInputKeydown(event)"></textarea>
+        <button class="send-btn" onclick="sendMessage()">➤</button>
+      </div>
+      <div id="attach-preview" class="hidden" style="padding:0 20px 10px;color:var(--text-dim);font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN OVERLAY -->
+  <div id="admin-overlay" class="admin-overlay hidden">
+    <div class="admin-box">
+      <span class="close-admin" onclick="closeAdmin()">✕</span>
+      <h2>Панель администратора</h2>
+      <div class="stat-grid" id="admin-stats"></div>
+      <div class="admin-tabs">
+        <button class="active" data-status="pending" onclick="loadAdminUsers('pending', this)">⏳ Ожидают</button>
+        <button data-status="approved" onclick="loadAdminUsers('approved', this)">✅ Одобренные</button>
+        <button data-status="blocked" onclick="loadAdminUsers('blocked', this)">❌ Заблокированные</button>
+      </div>
+      <div id="admin-add-row-wrap"></div>
+      <div id="admin-user-list"></div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
